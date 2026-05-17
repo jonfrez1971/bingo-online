@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-casino-base: #4834d4;
+  --color-casino-dark: #1e1b4b;
+  --color-casino-light: #6c63ff;
+  --color-casino-gold: #fbbf24;
+}
+
+body {
+  background: linear-gradient(135deg, #6c63ff 0%, #4834d4 50%, #5f27cd 100%);
+  min-height: 100vh;
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+}
