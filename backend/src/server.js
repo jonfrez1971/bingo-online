@@ -12,15 +12,22 @@ dotenv.config();
 
 const app = express();
 const httpServer = createServer(app);
+
+// Dynamic CORS configuration that allows any origin while supporting credentials
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allows requests from anywhere
+    callback(null, true);
+  },
+  credentials: true
+};
+
 const io = new Server(httpServer, {
-  cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-    credentials: true
-  }
+  cors: corsOptions
 });
 
 // Middleware
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173', credentials: true }));
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Routes
